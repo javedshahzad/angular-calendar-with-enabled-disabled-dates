@@ -1,0 +1,119 @@
+:host { display:block; }
+
+.calendar-card {
+  width: auto;
+  padding: 12px;
+  border-radius: 14px;
+  background: #1f1f1f; /* dark card */
+  color: #ddd;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom: 12px;
+
+  .icon {
+    background: transparent;
+    border: none;
+    color: #ddd;
+    font-size: 22px;
+    padding: 6px 10px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background .15s;
+  }
+  .icon:hover { background: rgba(255,255,255,0.03); }
+
+  .title {
+    font-weight: 600;
+    font-size: 16px;
+    text-align:center;
+    flex: 1;
+    color: #fff;
+  }
+}
+
+.weekdays {
+  display:grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
+
+  .weekday {
+    font-size: 11px;
+    color: #9aa0a6;
+    text-align:center;
+    letter-spacing: .06em;
+  }
+}
+
+.days-grid {
+  display:grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 6px;
+
+  .week-row {
+    display:grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+
+  .day-cell {
+    height: 36px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius: 10px;
+    cursor: pointer;
+    user-select: none;
+    transition: background .12s, color .12s;
+    position: relative;
+  }
+
+  .day-content {
+    width: 30px;
+    height: 30px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius: 50%;
+    font-weight: 600;
+  }
+
+  .day-cell.blank {
+    opacity: 0.22;
+    cursor: default;
+  }
+
+  .day-cell.disabled {
+    color: #4a4f52;
+    cursor: default;
+  }
+
+  .day-cell:not(.disabled):hover {
+    background: rgba(255,255,255,0.03);
+  }
+
+  .day-cell.selected .day-content {
+    background: #7fffb0 !important; /* green circle */
+    color: #042a10 !important;
+  }
+
+  /* emphasize today's date subtly (optional) */
+  .day-cell.today .day-content {
+    border: 1px solid #fff;
+    background: #1f1f1f;
+    color: #fff;
+  }
+}
+
+@media (max-width: 1150px) {
+  .days-grid {
+  gap: 1px;
+  }
+}

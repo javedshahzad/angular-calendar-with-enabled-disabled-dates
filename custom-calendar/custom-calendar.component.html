@@ -1,0 +1,40 @@
+
+  <div class="calendar-card">
+  <div class="header">
+    <button class="icon" (click)="prevMonth()" aria-label="Previous month">
+      ‹
+    </button>
+
+    <div class="title">
+      {{ MONTHS[viewDate.getMonth()] }} {{ viewDate.getFullYear() }}
+    </div>
+
+    <button class="icon" (click)="nextMonth()" aria-label="Next month">
+      ›
+    </button>
+  </div>
+
+  <div class="weekdays">
+    <div *ngFor="let wd of WEEKDAYS" class="weekday">{{ wd }}</div>
+  </div>
+
+  <div class="days-grid">
+    <ng-container *ngFor="let row of weeks">
+      <div class="week-row">
+        <div *ngFor="let day of row"
+             (click)="select(day)"
+             class="day-cell"
+             [class.blank]="day === null"
+             [class.disabled]="isDisabled(day)"
+             [class.selected]="isSelected(day)"
+            [class.today]="isToday(day)">
+              
+          <span *ngIf="day !== null" class="day-content">
+            {{ day }}
+          </span>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>
+
